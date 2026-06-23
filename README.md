@@ -14,6 +14,68 @@ Microfrontend Angular menggunakan `@angular-architects/native-federation`. Bukan
 - **Angular**: Standalone Components, Angular 22
 - **Build**: esbuild (Vite)
 
+### Diagram Arsitektur
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1a1a2e', 'primaryTextColor': '#fff', 'primaryBorderColor': '#7c3aed', 'lineColor': '#7c3aed', 'secondaryColor': '#16213e', 'tertiaryColor': '#0f3460'}}}%%
+graph TB
+    subgraph Browser["Browser"]
+        U[User] -->|Navigates| S[Shell App :4200]
+    end
+
+    subgraph ShellApp["Shell (Host)"]
+        MF[main.ts] -->|1. initFederation| FM[federation.manifest.json]
+        MF -->|2. import| BS[bootstrap.ts]
+        BS -->|3. bootstrap| APP[App Component]
+        APP --> NAV[Navbar Component]
+        APP --> RO[router-outlet]
+
+        RT[app.routes.ts] -->|path: ''| HOME[Home Component]
+        RT -->|path: 'products'| LPM[loadRemoteModule]
+        RT -->|path: 'users'| LUM[loadRemoteModule]
+
+        RO --> HOME
+        RO --> LPM
+        RO --> LUM
+    end
+
+    subgraph ProductMFE["Product MFE :4201"]
+        PR[routes.ts] --> PRR[mfeRoutes]
+        PRR --> PL[ProductList]
+        PRR --> PD[ProductDetail]
+    end
+
+    subgraph UserMFE["User MFE :4202"]
+        UR[routes.ts] --> URR[mfeRoutes]
+        URR --> UL[UserList]
+        URR --> UD[UserDetail]
+    end
+
+    subgraph SharedLib["Shared Library"]
+        AB[AppButton]
+        AC[AppCard]
+    end
+
+    LPM --> ProductMFE
+    LUM --> UserMFE
+
+    ShellApp --> SharedLib
+    ProductMFE --> SharedLib
+    UserMFE --> SharedLib
+
+    subgraph SharedRuntime["Shared Singletons"]
+        ANG[Angular Core]
+        RX[RxJS]
+        PRIME[PrimeNG]
+    end
+
+    ShellApp --- SharedRuntime
+    ProductMFE --- SharedRuntime
+    UserMFE --- SharedRuntime
+```
+
+
+
 ## Prerequisites
 
 - Node.js >= 18

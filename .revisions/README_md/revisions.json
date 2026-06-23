@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "sourceFile": "README.md",
+  "revisions": [
+    {
+      "revision": 0,
+      "snapshotFile": "README.rev0.md",
+      "annotationsFile": "rev0.json",
+      "createdAt": "2026-06-23T16:49:43.677Z"
+    }
+  ]
+}
