@@ -1,0 +1,7 @@
+<p-button
+  [severity]="variant()"
+  [disabled]="disabled()"
+  (onClick)="clicked.emit()"
+>
+  <ng-content />
+</p-button>

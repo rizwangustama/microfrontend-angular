@@ -1,0 +1,10 @@
+p-button {
+  ::ng-deep .p-button {
+    transition: all 0.2s;
+  }
+
+  ::ng-deep .p-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

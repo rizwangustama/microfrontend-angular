@@ -1,0 +1,35 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build output
+dist/
+tmp/
+out-tsc/
+bazel-out/
+
+# Angular
+.angular/cache/
+
+# Project config
+.opencode/
+plan/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.launch
+.settings/
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+/coverage
+/typings
+*.log
